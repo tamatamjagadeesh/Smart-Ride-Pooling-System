@@ -1,0 +1,251 @@
+.home-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated background circles */
+.home-container::before,
+.home-container::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  animation: float 20s infinite ease-in-out;
+}
+
+.home-container::before {
+  width: 400px;
+  height: 400px;
+  top: -100px;
+  left: -100px;
+  animation-delay: 0s;
+}
+
+.home-container::after {
+  width: 300px;
+  height: 300px;
+  bottom: -50px;
+  right: -50px;
+  animation-delay: 5s;
+}
+
+.home-content {
+  background: rgba(255, 255, 255, 0.98);
+  padding: 60px 50px;
+  border-radius: 30px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  max-width: 500px;
+  width: 100%;
+  animation: zoomIn 0.6s ease-out;
+  position: relative;
+  z-index: 1;
+}
+
+.home-content h1 {
+  font-size: 3.5rem;
+  font-weight: 900;
+  margin-bottom: 15px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: fadeInDown 0.8s ease-out;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.home-content p {
+  font-size: 1.3rem;
+  color: #666;
+  margin-bottom: 40px;
+  font-weight: 400;
+  animation: fadeIn 1s ease-out;
+}
+
+.button-group {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: fadeInUp 1.2s ease-out;
+}
+
+.home-content a {
+  text-decoration: none;
+  width: 100%;
+}
+
+.home-content button {
+  width: 100%;
+  padding: 18px 40px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 15px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  position: relative;
+  overflow: hidden;
+}
+
+.home-content a:first-of-type button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4);
+}
+
+.home-content a:first-of-type button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+  transition: left 0.4s ease;
+  z-index: -1;
+}
+
+.home-content a:first-of-type button:hover::before {
+  left: 0;
+}
+
+.home-content a:last-of-type button {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  box-shadow: 0 12px 35px rgba(245, 87, 108, 0.4);
+}
+
+.home-content a:last-of-type button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
+  transition: left 0.4s ease;
+  z-index: -1;
+}
+
+.home-content a:last-of-type button:hover::before {
+  left: 0;
+}
+
+.home-content button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 45px rgba(102, 126, 234, 0.6);
+}
+
+.home-content a:last-of-type button:hover {
+  box-shadow: 0 18px 45px rgba(245, 87, 108, 0.6);
+}
+
+.home-content button:active {
+  transform: translateY(-1px);
+}
+
+/* Icon/emoji decoration (optional) */
+.home-content h1::before {
+  content: '🚗';
+  margin-right: 15px;
+  animation: bounce 2s infinite;
+}
+
+/* Animations */
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-30px) rotate(180deg);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .home-content {
+    padding: 40px 30px;
+  }
+
+  .home-content h1 {
+    font-size: 2.5rem;
+  }
+
+  .home-content p {
+    font-size: 1.1rem;
+  }
+
+  .home-content button {
+    padding: 16px 35px;
+    font-size: 1.1rem;
+  }
+
+  .home-container::before {
+    width: 250px;
+    height: 250px;
+  }
+
+  .home-container::after {
+    width: 200px;
+    height: 200px;
+  }
+}
